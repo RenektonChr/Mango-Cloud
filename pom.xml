@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!--  Maven 模型版本  -->
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--  项目坐标（GAV）  -->
+    <groupId>com.mango</groupId>
+    <artifactId>mango</artifactId>
+    <version>1.0-SNAPSHOT</version>
+
+    <!-- 父工程打包方式 -->
+    <packaging>pom</packaging>
+
+    <!-- 项目名称 -->
+    <name>Mango-Cloud</name>
+
+    <!-- 项目描述 -->
+    <description>Mango 微服务权限管理系统</description>
+
+    <!-- 全局属性 -->
+    <properties>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+</project>
