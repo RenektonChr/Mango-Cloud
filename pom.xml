@@ -20,6 +20,11 @@
     <!-- 项目描述 -->
     <description>Mango 微服务权限管理系统</description>
 
+    <!-- 聚合子模块：此处配置的作用是父工程通过 <modules> 管理子模块，统一构建多个子模块 -->
+    <modules>
+        <module>mango-common</module>
+    </modules>
+
     <!-- 全局属性 -->
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
