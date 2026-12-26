@@ -23,13 +23,56 @@
     <!-- 聚合子模块：此处配置的作用是父工程通过 <modules> 管理子模块，统一构建多个子模块 -->
     <modules>
         <module>mango-common</module>
+        <module>mango-auth</module>
     </modules>
 
     <!-- 全局属性 -->
     <properties>
-        <maven.compiler.source>21</maven.compiler.source>
-        <maven.compiler.target>21</maven.compiler.target>
+        <!--    Java 编译目标版本    -->
+        <java.version>17</java.version>
+        <!-- Maven 编译配置 -->
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <!-- 项目编码 -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Spring Boot 版本 -->
+        <spring-boot.version>4.1.2</spring-boot.version>
     </properties>
 
+
+    <!-- 统一管理依赖版本 -->
+    <dependencyManagement>
+        <dependencies>
+            <!-- Spring Boot 依赖版本管理           -->
+            <dependency>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-dependencies</artifactId>
+                <version>${spring-boot.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+            <!-- 公共核心模块 -->
+            <dependency>
+                <groupId>com.mango</groupId>
+                <artifactId>mango-common-core</artifactId>
+                <version>${project.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+    <!-- 构建配置 -->
+    <build>
+        <pluginManagement>
+            <plugins>
+
+                <!-- Spring Boot 打包插件 -->
+                <plugin>
+                    <groupId>org.springframework.boot</groupId>
+                    <artifactId>spring-boot-maven-plugin</artifactId>
+                    <version>${spring-boot.version}</version>
+                </plugin>
+
+            </plugins>
+        </pluginManagement>
+    </build>
 </project>
