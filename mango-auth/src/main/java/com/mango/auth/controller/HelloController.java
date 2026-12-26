@@ -19,7 +19,7 @@ public class HelloController {
 
     @GetMapping("/number")
     public R<Integer> number() {
-        return R.ok(100);
+        return R.ok(100, "查询成功");
     }
 
     @GetMapping("/user")
@@ -34,7 +34,7 @@ public class HelloController {
     }
 
     @GetMapping("/error-test")
-    public R<String> errorTest() {
+    public R<Void> errorTest() {
         return R.fail(HttpStatus.UNAUTHORIZED, "请先登录");
     }
 }
