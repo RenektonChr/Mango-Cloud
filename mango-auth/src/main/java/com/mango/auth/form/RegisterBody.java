@@ -7,7 +7,7 @@ public class RegisterBody extends LoginBody {
         return confirmPassword;
     }
 
-    public void setConfirmPassword() {
+    public void setConfirmPassword(String confirmPassword) {
         this.confirmPassword = confirmPassword;
     }
 }
