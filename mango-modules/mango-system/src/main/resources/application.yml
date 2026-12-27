@@ -4,3 +4,19 @@ server:
 spring:
   application:
     name: mango-system
+
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/mango-cloud
+    username: mango_app
+    password: ${MANGO_DB_PASSWORD}
+
+mybatis:
+  mapper-locations: classpath*:mapper/**/*.xml
+
+  configuration:
+    map-underscore-to-camel-case: true
+
+logging:
+  level:
+    com.mango.system.mapper: DEBUG

@@ -38,6 +38,9 @@
 
         <!-- Spring Boot 版本 -->
         <spring-boot.version>4.1.2</spring-boot.version>
+
+        <!-- MyBatis Starter 版本 -->
+        <mybatis-spring-boot.version>4.0.0</mybatis-spring-boot.version>
     </properties>
 
 
@@ -57,6 +60,13 @@
                 <groupId>com.mango</groupId>
                 <artifactId>mango-common-core</artifactId>
                 <version>${project.version}</version>
+            </dependency>
+
+            <!-- MyBatis -->
+            <dependency>
+                <groupId>org.mybatis.spring.boot</groupId>
+                <artifactId>mybatis-spring-boot-starter</artifactId>
+                <version>${mybatis-spring-boot.version}</version>
             </dependency>
         </dependencies>
     </dependencyManagement>

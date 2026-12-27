@@ -1,6 +1,7 @@
 package com.mango.system.controller;
 
 import com.mango.common.core.domain.R;
+import com.mango.system.service.ISysUserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -15,6 +16,23 @@ import java.util.Map;
 public class SysUserController {
     private static final Logger log =
             LoggerFactory.getLogger(SysUserController.class);
+
+    private final ISysUserService sysUserService;
+
+    public SysUserController(ISysUserService sysUserService) {
+        this.sysUserService = sysUserService;
+    }
+
+    @GetMapping("/count")
+    public R<Long> getUserCount() {
+        log.info("【用户接口-01】接收到查询用户总数请求");
+
+        Long count = sysUserService.selectUserCount();
+
+        log.info("【用户接口-02】准备返回用户总数");
+
+        return R.ok(count, "获取用户总数成功");
+    }
 
     @GetMapping("/list")
     public R<List<Map<String, Object>>> getList() {
