@@ -24,6 +24,11 @@
             <artifactId>spring-boot-starter-webmvc</artifactId>
         </dependency>
 
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
         <!-- 这里不需要写version，因为已经在根工程中管理了依赖 -->
         <dependency>
             <groupId>com.mango</groupId>

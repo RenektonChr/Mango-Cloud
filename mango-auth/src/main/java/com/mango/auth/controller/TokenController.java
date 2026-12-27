@@ -4,6 +4,7 @@ import com.mango.auth.form.LoginBody;
 import com.mango.auth.form.RegisterBody;
 import com.mango.auth.service.SysLoginService;
 import com.mango.common.core.domain.R;
+import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -25,7 +26,7 @@ public class TokenController {
     }
 
     @PostMapping("/login")
-    public R<String> login(@RequestBody LoginBody form) {
+    public R<String> login(@Valid @RequestBody LoginBody form) {
         log.info("【登录-01】接收到登录请求");
 
         String username = form.getUsername();
@@ -40,7 +41,7 @@ public class TokenController {
     }
 
     @PostMapping("/register")
-    public R<String> register(@RequestBody RegisterBody form) {
+    public R<String> register(@Valid @RequestBody RegisterBody form) {
         String username = form.getUsername();
         String password = form.getPassword();
         String confirmPassword = form.getConfirmPassword();
