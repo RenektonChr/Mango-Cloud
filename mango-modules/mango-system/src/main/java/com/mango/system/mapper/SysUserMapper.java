@@ -16,4 +16,9 @@ public interface SysUserMapper {
      * 查询正常用户总数
      */
     Long selectNormalUserCount();
+
+    /**
+     * 查询停用用户总数
+     */
+    Long selectDisabledUserCount();
 }

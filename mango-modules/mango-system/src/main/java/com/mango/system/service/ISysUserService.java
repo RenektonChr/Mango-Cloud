@@ -7,4 +7,6 @@ public interface ISysUserService {
     Long selectUserCount();
 
     Long selectNormalUserCount();
+
+    Long selectDisabledUserCount();
 }

@@ -48,6 +48,17 @@ public class SysUserController {
         return R.ok(count, "获取正常用户总数成功");
     }
 
+    @GetMapping("/disabled-count")
+    public R<Long> getDisabledUserCount() {
+        log.info("【用户接口-03】接收到查询停用用户总数请求");
+
+        Long count = sysUserService.selectDisabledUserCount();
+
+        log.info("【用户接口-03】准备返回停用用户总数");
+
+        return R.ok(count, "获取正常用户总数成功");
+    }
+
     @GetMapping("/list")
     public R<List<Map<String, Object>>> getList() {
         log.info("【系统服务】接收到获取用户信息请求");

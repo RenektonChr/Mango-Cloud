@@ -43,4 +43,15 @@ public class SysUserServiceImpl implements ISysUserService {
 
         return count;
     }
+
+    @Override
+    public Long selectDisabledUserCount() {
+        log.info("【用户服务-03】开始查询停用用户总数");
+
+        Long count = sysUserMapper.selectDisabledUserCount();
+
+        log.info("【用户服务-03】查询完成，停用用户总数为 {}", count);
+
+        return count;
+    }
 }

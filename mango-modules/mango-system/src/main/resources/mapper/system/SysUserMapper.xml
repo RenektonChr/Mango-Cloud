@@ -19,4 +19,11 @@
         WHERE del_flag = '0' AND status = '0'
     </select>
 
+    <!-- 查询停用用户总数 -->
+    <select id="selectDisabledUserCount" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM sys_user
+        WHERE status = '0'
+    </select>
+
 </mapper>
