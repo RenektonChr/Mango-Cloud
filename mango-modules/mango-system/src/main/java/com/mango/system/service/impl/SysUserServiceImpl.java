@@ -17,6 +17,9 @@ public class SysUserServiceImpl implements ISysUserService {
 
     public SysUserServiceImpl(SysUserMapper sysUserMapper) {
         this.sysUserMapper = sysUserMapper;
+
+        log.info("Mapper 实际运行时类型：{}",
+                sysUserMapper.getClass().getName());
     }
 
     @Override
@@ -26,6 +29,17 @@ public class SysUserServiceImpl implements ISysUserService {
         Long count = sysUserMapper.selectUserCount();
 
         log.info("【用户服务-02】查询完成，用户总数为 {}", count);
+
+        return count;
+    }
+
+    @Override
+    public Long selectNormalUserCount() {
+        log.info("【用户服务-02】开始查询正常用户总数");
+
+        Long count = sysUserMapper.selectNormalUserCount();
+
+        log.info("【用户服务-02】查询完成，正常用户总数为 {}", count);
 
         return count;
     }

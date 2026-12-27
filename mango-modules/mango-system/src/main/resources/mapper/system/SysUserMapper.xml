@@ -12,4 +12,11 @@
         WHERE del_flag = '0'
     </select>
 
+    <!-- 查询正常用户总数 -->
+    <select id="selectNormalUserCount" resultType="java.lang.Long">
+        SELECT COUNT(*)
+        FROM sys_user
+        WHERE del_flag = '0' AND status = '0'
+    </select>
+
 </mapper>

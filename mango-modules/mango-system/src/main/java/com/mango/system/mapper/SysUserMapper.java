@@ -11,4 +11,9 @@ public interface SysUserMapper {
      * 查询用户总数
      */
     Long selectUserCount();
+
+    /**
+     * 查询正常用户总数
+     */
+    Long selectNormalUserCount();
 }

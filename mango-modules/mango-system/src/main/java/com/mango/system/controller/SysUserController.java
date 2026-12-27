@@ -21,6 +21,9 @@ public class SysUserController {
 
     public SysUserController(ISysUserService sysUserService) {
         this.sysUserService = sysUserService;
+
+        log.info("Service 实际运行时类型：{}",
+                sysUserService.getClass().getName());
     }
 
     @GetMapping("/count")
@@ -32,6 +35,17 @@ public class SysUserController {
         log.info("【用户接口-02】准备返回用户总数");
 
         return R.ok(count, "获取用户总数成功");
+    }
+
+    @GetMapping("/normal-count")
+    public R<Long> getNormalUserCount() {
+        log.info("【用户接口-02】接收到查询正常用户总数请求");
+
+        Long count = sysUserService.selectNormalUserCount();
+
+        log.info("【用户接口-02】准备返回正常用户总数");
+
+        return R.ok(count, "获取正常用户总数成功");
     }
 
     @GetMapping("/list")
