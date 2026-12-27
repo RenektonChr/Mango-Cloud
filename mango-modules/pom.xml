@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
+         https://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <modelVersion>4.0.0</modelVersion>
+
+    <!-- 继承根工程 -->
+    <parent>
+        <groupId>com.mango</groupId>
+        <artifactId>mango</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>mango-modules</artifactId>
+
+    <packaging>pom</packaging>
+
+    <description>Mango 业务服务模块</description>
+
+    <!-- 聚合业务子模块 -->
+    <modules>
+        <module>mango-system</module>
+    </modules>
+
+</project>

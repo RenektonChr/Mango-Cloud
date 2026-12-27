@@ -24,6 +24,7 @@
     <modules>
         <module>mango-common</module>
         <module>mango-auth</module>
+        <module>mango-modules</module>
     </modules>
 
     <!-- 全局属性 -->
