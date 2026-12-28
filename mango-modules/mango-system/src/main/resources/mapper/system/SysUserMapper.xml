@@ -23,7 +23,41 @@
     <select id="selectDisabledUserCount" resultType="java.lang.Long">
         SELECT COUNT(*)
         FROM sys_user
-        WHERE status = '0'
+        WHERE status = '1'
     </select>
 
+    <!--  用户实体映射关系  -->
+    <resultMap id="SysUserResult" type="com.mango.system.domain.SysUser" autoMapping="false">
+        <id property="userId" column="user_id"/>
+
+        <result property="userName" column="user_name"/>
+        <result property="nickName" column="nick_name"/>
+        <result property="email" column="email"/>
+        <result property="phonenumber" column="phonenumber"/>
+        <result property="sex" column="sex"/>
+        <result property="avatar" column="avatar"/>
+        <result property="status" column="status"/>
+        <result property="delFlag" column="del_flag"/>
+        <result property="loginIp" column="login_ip"/>
+        <result property="loginDate" column="login_date"/>
+        <result property="createBy" column="create_by"/>
+        <result property="createTime" column="create_time"/>
+        <result property="updateBy" column="update_by"/>
+        <result property="updateTime" column="update_time"/>
+        <result property="remark" column="remark"/>
+    </resultMap>
+
+    <!--  查询未删除的用户列表  -->
+    <select id="selectUserList" resultMap="SysUserResult">
+        SELECT
+        user_id,
+        user_name,
+        nick_name,
+        email,
+        status,
+        create_time
+        FROM sys_user
+        WHERE del_flag = '0'
+        ORDER BY create_time DESC, user_id DESC
+    </select>
 </mapper>

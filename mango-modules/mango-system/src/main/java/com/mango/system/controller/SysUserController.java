@@ -1,6 +1,7 @@
 package com.mango.system.controller;
 
 import com.mango.common.core.domain.R;
+import com.mango.system.domain.vo.SysUserVO;
 import com.mango.system.service.ISysUserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -56,35 +57,16 @@ public class SysUserController {
 
         log.info("【用户接口-03】准备返回停用用户总数");
 
-        return R.ok(count, "获取正常用户总数成功");
+        return R.ok(count, "获取停用用户总数成功");
     }
 
     @GetMapping("/list")
-    public R<List<Map<String, Object>>> getList() {
-        log.info("【系统服务】接收到获取用户信息请求");
+    public R<List<SysUserVO>> getList() {
+        log.info("【用户接口】接收到查询用户列表请求");
 
-        Map<String, Object> user = Map.of(
-                "userId", 1L,
-                "userName", "admin",
-                "nickName", "管理员",
-                "status", "0"
-        );
+        List<SysUserVO> userList = sysUserService.selectUserList();
 
-        Map<String, Object> user2 = Map.of(
-                "userId", 2L,
-                "userName", "mango",
-                "nickName", "芒果",
-                "status", "0"
-        );
-
-        Map<String, Object> user3 = Map.of(
-                "userId", 3L,
-                "userName", "test",
-                "nickName", "测试用户",
-                "status", "0"
-        );
-
-        List<Map<String, Object>> userList = List.of(user, user2, user3);
+        log.info("【用户接口】返回 {} 条用户记录", userList.size());
 
         return R.ok(userList, "获取用户信息成功");
     }

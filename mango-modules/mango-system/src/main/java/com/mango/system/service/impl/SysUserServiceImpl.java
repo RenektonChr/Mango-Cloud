@@ -1,10 +1,15 @@
 package com.mango.system.service.impl;
 
+import com.mango.system.domain.SysUser;
+import com.mango.system.domain.vo.SysUserVO;
 import com.mango.system.mapper.SysUserMapper;
 import com.mango.system.service.ISysUserService;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * 用户服务实现类
@@ -20,6 +25,23 @@ public class SysUserServiceImpl implements ISysUserService {
 
         log.info("Mapper 实际运行时类型：{}",
                 sysUserMapper.getClass().getName());
+    }
+
+    /**
+     * 将用户实体转换为用户展示对象
+     */
+    private SysUserVO convertToVO(SysUser user) {
+
+        SysUserVO vo = new SysUserVO();
+
+        vo.setUserId(user.getUserId());
+        vo.setUserName(user.getUserName());
+        vo.setNickName(user.getNickName());
+        vo.setEmail(user.getEmail());
+        vo.setStatus(user.getStatus());
+        vo.setCreateTime(user.getCreateTime());
+
+        return vo;
     }
 
     @Override
@@ -53,5 +75,24 @@ public class SysUserServiceImpl implements ISysUserService {
         log.info("【用户服务-03】查询完成，停用用户总数为 {}", count);
 
         return count;
+    }
+
+    @Override
+    public List<SysUserVO> selectUserList() {
+        log.info("【用户列表-01】开始查询用户列表");
+        List<SysUser> userList = sysUserMapper.selectUserList();
+
+        log.info("【用户列表-02】数据库返回 {} 条记录", userList.size());
+
+        List<SysUserVO> result = new ArrayList<>();
+        for (SysUser user : userList) {
+            SysUserVO userVo = this.convertToVO(user);
+
+            result.add(userVo);
+        }
+
+        log.info("【用户列表-03】用户对象转换完成");
+        
+        return result;
     }
 }
