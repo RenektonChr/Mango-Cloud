@@ -60,4 +60,18 @@
         WHERE del_flag = '0'
         ORDER BY create_time DESC, user_id DESC
     </select>
+
+    <!--  查询未删除的用户列表  -->
+    <select id="selectNormalUserList" resultMap="SysUserResult">
+        SELECT
+        user_id,
+        user_name,
+        nick_name,
+        email,
+        status,
+        create_time
+        FROM sys_user
+        WHERE del_flag = '0' AND status = '0'
+        ORDER BY create_time DESC, user_id DESC
+    </select>
 </mapper>

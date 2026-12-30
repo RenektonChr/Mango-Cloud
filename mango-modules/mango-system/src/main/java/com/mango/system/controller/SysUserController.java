@@ -71,6 +71,17 @@ public class SysUserController {
         return R.ok(userList, "获取用户信息成功");
     }
 
+    @GetMapping("/normal-list")
+    public R<List<SysUserVO>> getNormalList() {
+        log.info("【正常用户列表】接收到查询用户列表请求");
+
+        List<SysUserVO> normalUserList = sysUserService.selectNormalUserList();
+
+        log.info("【正常用户列表接口】返回 {} 条用户记录", normalUserList.size());
+
+        return R.ok(normalUserList, "获取正常用户列表成功");
+    }
+
     @GetMapping("/info")
     public R<Map<String, Object>> getInfo() {
         log.info("【系统服务】接收到获取用户信息请求");

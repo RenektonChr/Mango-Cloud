@@ -15,4 +15,6 @@ public interface ISysUserService {
     Long selectDisabledUserCount();
 
     List<SysUserVO> selectUserList();
+
+    List<SysUserVO> selectNormalUserList();
 }

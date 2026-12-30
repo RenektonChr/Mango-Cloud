@@ -95,4 +95,23 @@ public class SysUserServiceImpl implements ISysUserService {
         
         return result;
     }
+
+    @Override
+    public List<SysUserVO> selectNormalUserList() {
+        log.info("【正常用户列表-01】开始查询用户列表");
+
+        List<SysUser> normalUserList = sysUserMapper.selectNormalUserList();
+
+        log.info("【正常用户列表-02】数据库返回 {} 条记录", normalUserList.size());
+
+        List<SysUserVO> result = new ArrayList<>();
+
+        for(SysUser user : normalUserList) {
+            SysUserVO userVo = this.convertToVO(user);
+
+            result.add(userVo);
+        }
+
+        return result;
+    }
 }

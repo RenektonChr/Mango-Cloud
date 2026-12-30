@@ -29,4 +29,7 @@ public interface SysUserMapper {
      * 查询未删除的用户列表
      */
     List<SysUser> selectUserList();
+
+    /* 查询正常用户列表 */
+    List<SysUser> selectNormalUserList();
 }
