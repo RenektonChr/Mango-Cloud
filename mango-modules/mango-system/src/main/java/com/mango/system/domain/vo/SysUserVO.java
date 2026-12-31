@@ -21,6 +21,9 @@ public class SysUserVO {
     /** 用户状态 */
     private String status;
 
+    /* 用户状态描述 */
+    private String statusName;
+
     /** 创建时间 */
     private LocalDateTime createTime;
 
@@ -70,5 +73,13 @@ public class SysUserVO {
 
     public void setCreateTime(LocalDateTime createTime) {
         this.createTime = createTime;
+    }
+
+    public String getStatusName() {
+        return statusName;
+    }
+
+    public void setStatusName(String statusName) {
+        this.statusName = statusName;
     }
 }

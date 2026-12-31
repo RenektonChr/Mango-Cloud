@@ -23,7 +23,7 @@
     <select id="selectDisabledUserCount" resultType="java.lang.Long">
         SELECT COUNT(*)
         FROM sys_user
-        WHERE status = '1'
+        WHERE status = '1' AND del_flag = '0'
     </select>
 
     <!--  用户实体映射关系  -->
@@ -72,6 +72,6 @@
         create_time
         FROM sys_user
         WHERE del_flag = '0' AND status = '0'
-        ORDER BY create_time DESC, user_id DESC
+        ORDER BY create_time DESC, user_id ASC
     </select>
 </mapper>

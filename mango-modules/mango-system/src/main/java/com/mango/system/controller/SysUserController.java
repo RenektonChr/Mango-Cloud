@@ -68,7 +68,7 @@ public class SysUserController {
 
         log.info("【用户接口】返回 {} 条用户记录", userList.size());
 
-        return R.ok(userList, "获取用户信息成功");
+        return R.ok(userList, "获取用户列表成功");
     }
 
     @GetMapping("/normal-list")

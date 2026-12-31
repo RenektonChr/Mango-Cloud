@@ -1,5 +1,6 @@
 package com.mango.system.service.impl;
 
+import com.mango.common.core.exception.ServiceException;
 import com.mango.system.domain.SysUser;
 import com.mango.system.domain.vo.SysUserVO;
 import com.mango.system.mapper.SysUserMapper;
@@ -41,8 +42,21 @@ public class SysUserServiceImpl implements ISysUserService {
         vo.setStatus(user.getStatus());
         vo.setCreateTime(user.getCreateTime());
 
+        String statusName = getStatusName(user.getStatus());
+        vo.setStatusName(statusName);
+
         return vo;
     }
+
+    private String getStatusName(String status) {
+        // 自己实现
+        if("0".equals(status)) {
+            return "正常";
+        }else {
+            return "停用";
+        }
+    }
+
 
     @Override
     public Long selectUserCount() {
